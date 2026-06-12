@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BioMap — Comprendre la pollution. Protéger ta santé.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0b1a12;
+      --surface: #112219;
+      --surface2: #182e20;
+      --green: #3effa0;
+      --green-dim: #1a7a4a;
+      --amber: #f5c842;
+      --red: #ff5f5f;
+      --text: #e8f5ed;
+      --muted: #6b9e7e;
+      --border: #1f3a28;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 2.5rem;
+      background: rgba(11,26,18,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--text); }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--green); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 2.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(62,255,160,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(62,255,160,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(62,255,160,0.08) 0%, transparent 70%);
+      top: 50%; left: 50%; transform: translate(-50%, -60%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block; width: 32px; height: 1px;
+      background: var(--green);
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      max-width: 900px;
+      margin-bottom: 2rem;
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--green);
+    }
+    .hero-sub {
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--green);
+      color: var(--bg);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      padding: 0.9rem 2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex; gap: 3rem;
+      margin-top: 5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--green);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 0.3rem;
+      max-width: 140px;
+    }
+
+    /* SECTIONS */
+    section { padding: 6rem 2.5rem; }
+    .section-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 600px;
+      line-height: 1.75;
+    }
+
+    /* PROBLÈME */
+    .probleme { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .probleme-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .probleme-text p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    .probleme-text strong { color: var(--text); }
+
+    .fact-cards { display: flex; flex-direction: column; gap: 1rem; }
+    .fact-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--green);
+      padding: 1.2rem 1.4rem;
+      border-radius: 6px;
+    }
+    .fact-card .num {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--green);
+      line-height: 1;
+    }
+    .fact-card .desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* MAP DEMO */
+    .map-section { max-width: 1100px; margin: 0 auto; }
+    .map-section h2 { margin-bottom: 0.5rem; }
+    .map-section .lead { margin-bottom: 3rem; }
+
+    .map-container {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+    .map-toolbar {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 0.9rem 1.2rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface2);
+    }
+    .map-toolbar-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-red { background: #ff5f5f; }
+    .dot-yellow { background: #f5c842; }
+    .dot-green { background: #3effa0; }
+    .map-toolbar-title {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-left: 0.5rem;
+    }
+
+    .map-body {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      min-height: 420px;
+    }
+    .map-visual {
+      position: relative;
+      background: #0d2018;
+      overflow: hidden;
+    }
+    /* SVG map dots */
+    .map-svg { width: 100%; height: 100%; }
+    .map-sidebar {
+      border-left: 1px solid var(--border);
+      padding: 1.5rem;
+      display: flex; flex-direction: column; gap: 1.2rem;
+    }
+    .sidebar-title {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .alert-item {
+      background: var(--surface2);
+      border-radius: 6px;
+      padding: 0.9rem;
+      border-left: 2px solid;
+    }
+    .alert-item.high { border-color: var(--red); }
+    .alert-item.med { border-color: var(--amber); }
+    .alert-item.low { border-color: var(--green); }
+    .alert-zone {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .alert-detail {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+      line-height: 1.5;
+    }
+    .alert-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.5rem;
+      border-radius: 3px;
+      margin-top: 0.4rem;
+    }
+    .badge-high { background: rgba(255,95,95,0.15); color: var(--red); }
+    .badge-med { background: rgba(245,200,66,0.15); color: var(--amber); }
+    .badge-low { background: rgba(62,255,160,0.15); color: var(--green); }
+
+    /* SOLUTION */
+    .solution-section { max-width: 1100px; margin: 0 auto; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .step-card:hover { border-color: var(--green-dim); }
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 800;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: 1rem;
+      user-select: none;
+    }
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 0.5rem;
+    }
+    .step-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+    /* IMPACT */
+    .impact-bg { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .impact-inner { max-width: 1100px; margin: 0 auto; }
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .impact-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+    }
+    .impact-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .impact-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+    .impact-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+    /* ABOUT */
+    .about-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .about-inner .lead { margin: 0 auto 2rem; text-align: left; }
+    .about-inner blockquote {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--green);
+      line-height: 1.4;
+      border-left: 2px solid var(--green);
+      padding-left: 1.5rem;
+      text-align: left;
+      margin: 2rem 0;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 2.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+    .footer-copy { font-size: 0.78rem; color: var(--muted); }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--green-dim); border-radius: 3px; }
+
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .probleme-inner, .steps, .impact-grid { grid-template-columns: 1fr; }
+      .map-body { grid-template-columns: 1fr; }
+      .map-sidebar { border-left: none; border-top: 1px solid var(--border); }
+      .hero-stats { flex-wrap: wrap; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Bio<span>Map</span></div>
+  <ul>
+    <li><a href="#probleme">Le Problème</a></li>
+    <li><a href="#solution">La Solution</a></li>
+    <li><a href="#impact">L'Impact</a></li>
+    <li><a href="#apropos">À Propos</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-eyebrow">Intelligence artificielle · Santé · Environnement</div>
+  <h1>Comprendre la <em>pollution.</em><br>Protéger ta santé.</h1>
+  <p class="hero-sub">BioMap est une application qui utilise l'intelligence artificielle pour montrer le lien entre la pollution et les maladies dans nos quartiers — pour que tout le monde puisse savoir ce qui se passe près de chez eux.</p>
+  <a href="#solution" class="btn-primary">Voir la solution →</a>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">7M</div>
+      <div class="stat-label">personnes meurent chaque année à cause de la pollution de l'air</div>
+    </div>
+    <div>
+      <div class="stat-num">24%</div>
+      <div class="stat-label">des maladies dans le monde sont liées à l'environnement</div>
+    </div>
+    <div>
+      <div class="stat-num">1 sur 4</div>
+      <div class="stat-label">personnes habitent près d'une usine ou d'une source de pollution</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLÈME -->
+<section class="probleme" id="probleme">
+  <div class="probleme-inner">
+    <div class="probleme-text">
+      <div class="section-tag">Le Problème</div>
+      <h2>La pollution rend les gens malades. Mais personne ne fait le lien.</h2>
+      <p>Chaque jour, beaucoup de personnes respirent un air pollué, boivent de l'eau contaminée ou habitent sur des sols toxiques — sans savoir que c'est pour ça qu'elles sont malades.</p>
+      <p>Il y a beaucoup de données et d'études sur ce sujet. Mais ces informations sont dans des rapports compliqués que les gens normaux ne lisent pas.</p>
+      <p><strong>Les familles pauvres sont souvent les plus touchées.</strong> Elles n'ont pas les ressources pour comprendre ce qui se passe dans leur quartier, ni pour se protéger.</p>
+      <p>Le vrai problème, c'est qu'il n'y a pas de connexion entre l'information et les personnes qui en ont besoin. C'est exactement ce que BioMap veut changer.</p>
+    </div>
+    <div class="fact-cards">
+      <div class="fact-card">
+        <div class="num">99%</div>
+        <div class="desc">des gens dans le monde respirent un air qui dépasse les limites recommandées par l'OMS</div>
+      </div>
+      <div class="fact-card">
+        <div class="num">12,6M</div>
+        <div class="desc">de personnes meurent chaque année à cause de maladies liées à l'environnement</div>
+      </div>
+      <div class="fact-card">
+        <div class="num">3×</div>
+        <div class="desc">plus de risques d'avoir de l'asthme pour les enfants qui habitent près d'une autoroute ou d'une usine</div>
+      </div>
+      <div class="fact-card">
+        <div class="num">&lt;10%</div>
+        <div class="desc">des malades savent que leur maladie est peut-être causée par leur environnement</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP DEMO -->
+<section id="carte" style="padding: 6rem 2.5rem;">
+  <div class="map-section">
+    <div class="section-tag">Plateforme BioMap</div>
+    <h2>Regarde ce qui se passe dans ta région</h2>
+    <p class="lead">Notre carte montre en temps réel la qualité de l'air, de l'eau et du sol, avec les statistiques de santé de chaque quartier — mise à jour chaque heure grâce à l'IA.</p>
+
+    <div class="map-container">
+      <div class="map-toolbar">
+        <div class="map-toolbar-dot dot-red"></div>
+        <div class="map-toolbar-dot dot-yellow"></div>
+        <div class="map-toolbar-dot dot-green"></div>
+        <span class="map-toolbar-title">BioMap · Région de Montréal · Dernière mise à jour il y a 4 minutes</span>
+      </div>
+      <div class="map-body">
+        <div class="map-visual">
+          <svg class="map-svg" viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg">
+            <!-- Grid lines -->
+            <defs>
+              <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+                <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(62,255,160,0.05)" stroke-width="0.5"/>
+              </pattern>
+            </defs>
+            <rect width="600" height="380" fill="#0d2018"/>
+            <rect width="600" height="380" fill="url(#grid)"/>
+
+            <!-- Simulated region shapes -->
+            <polygon points="80,200 180,120 320,100 420,160 460,280 360,340 180,320 80,260" fill="rgba(62,255,160,0.03)" stroke="rgba(62,255,160,0.15)" stroke-width="1"/>
+            <polygon points="200,150 290,130 370,170 350,240 240,250 190,210" fill="rgba(245,200,66,0.04)" stroke="rgba(245,200,66,0.1)" stroke-width="1"/>
+
+            <!-- Pollution hotspot circles -->
+            <circle cx="270" cy="190" r="70" fill="rgba(255,95,95,0.07)" stroke="rgba(255,95,95,0.2)" stroke-width="1"/>
+            <circle cx="270" cy="190" r="40" fill="rgba(255,95,95,0.1)" stroke="rgba(255,95,95,0.3)" stroke-width="1"/>
+            <circle cx="270" cy="190" r="12" fill="rgba(255,95,95,0.6)"/>
+            <circle cx="270" cy="190" r="6" fill="#ff5f5f"/>
+
+            <circle cx="420" cy="140" r="45" fill="rgba(245,200,66,0.06)" stroke="rgba(245,200,66,0.2)" stroke-width="1"/>
+            <circle cx="420" cy="140" r="22" fill="rgba(245,200,66,0.12)" stroke="rgba(245,200,66,0.3)" stroke-width="1"/>
+            <circle cx="420" cy="140" r="8" fill="#f5c842"/>
+
+            <circle cx="140" cy="270" r="35" fill="rgba(62,255,160,0.06)" stroke="rgba(62,255,160,0.2)" stroke-width="1"/>
+            <circle cx="140" cy="270" r="10" fill="rgba(62,255,160,0.4)"/>
+            <circle cx="140" cy="270" r="5" fill="#3effa0"/>
+
+            <circle cx="490" cy="290" r="30" fill="rgba(62,255,160,0.06)" stroke="rgba(62,255,160,0.15)" stroke-width="1"/>
+            <circle cx="490" cy="290" r="8" fill="rgba(62,255,160,0.4)"/>
+            <circle cx="490" cy="290" r="4" fill="#3effa0"/>
+
+            <!-- Data points -->
+            <circle cx="160" cy="160" r="3" fill="rgba(62,255,160,0.5)"/>
+            <circle cx="350" cy="300" r="3" fill="rgba(62,255,160,0.5)"/>
+            <circle cx="460" cy="200" r="3" fill="rgba(245,200,66,0.7)"/>
+            <circle cx="100" cy="220" r="3" fill="rgba(62,255,160,0.5)"/>
+            <circle cx="380" cy="120" r="3" fill="rgba(245,200,66,0.7)"/>
+
+            <!-- Labels -->
+            <text x="255" y="175" font-family="Inter" font-size="9" fill="rgba(255,95,95,0.9)" font-weight="600">Zone Industrielle Est</text>
+            <text x="390" y="126" font-family="Inter" font-size="9" fill="rgba(245,200,66,0.9)" font-weight="600">Laval Nord</text>
+            <text x="108" y="263" font-family="Inter" font-size="9" fill="rgba(62,255,160,0.9)" font-weight="600">Verdun</text>
+
+            <!-- Legend -->
+            <circle cx="30" cy="340" r="5" fill="#ff5f5f"/>
+            <text x="42" y="344" font-family="Inter" font-size="8" fill="rgba(255,255,255,0.4)">Risque élevé</text>
+            <circle cx="110" cy="340" r="5" fill="#f5c842"/>
+            <text x="122" y="344" font-family="Inter" font-size="8" fill="rgba(255,255,255,0.4)">Risque modéré</text>
+            <circle cx="200" cy="340" r="5" fill="#3effa0"/>
+            <text x="212" y="344" font-family="Inter" font-size="8" fill="rgba(255,255,255,0.4)">Risque faible</text>
+          </svg>
+        </div>
+        <div class="map-sidebar">
+          <div class="sidebar-title">Alertes actives</div>
+          <div class="alert-item high">
+            <div class="alert-zone">Zone Industrielle Est</div>
+            <div class="alert-detail">Indice de pollution de l'air : 187/500. Corrélation avec asthme +42% (2020–2024)</div>
+            <span class="alert-badge badge-high">Risque élevé</span>
+          </div>
+          <div class="alert-item med">
+            <div class="alert-zone">Laval Nord</div>
+            <div class="alert-detail">Nitrates dans l'eau détectés au-dessus du seuil. Consultez votre médecin si vous avez de jeunes enfants.</div>
+            <span class="alert-badge badge-med">Modéré</span>
+          </div>
+          <div class="alert-item low">
+            <div class="alert-zone">Verdun</div>
+            <div class="alert-detail">Qualité de l'air satisfaisante. Aucune corrélation maladie détectée ce mois-ci.</div>
+            <span class="alert-badge badge-low">Faible</span>
+          </div>
+          <div style="margin-top:auto; padding-top:1rem; border-top: 1px solid var(--border);">
+            <div class="sidebar-title" style="margin-bottom:0.5rem">IA BioMap analyse</div>
+            <p style="font-size:0.75rem; color:var(--muted); line-height:1.6">Dans les dernières 72 heures, l'IA a détecté une hausse de 18% des particules fines près de la zone industrielle. On recommande d'éviter les activités physiques dehors.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution" style="padding: 6rem 2.5rem; background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="solution-section">
+    <div class="section-tag">La Solution</div>
+    <h2>Comment est-ce que BioMap fonctionne ?</h2>
+    <p class="lead">BioMap fonctionne en trois étapes simples pour changer des données compliquées en informations utiles pour tout le monde.</p>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-title">Collecter les données</div>
+        <p class="step-desc">BioMap rassemble les données de pollution — l'air, l'eau et le sol — à partir de capteurs du gouvernement, de satellites et de rapports publics. L'IA met tout ça ensemble dans un seul endroit facile à utiliser.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-title">Analyser avec l'IA</div>
+        <p class="step-desc">Notre algorithme cherche des liens entre les niveaux de pollution et les maladies dans chaque quartier. Il peut trouver des tendances que les humains ne verraient pas facilement eux-mêmes.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-title">Envoyer des alertes</div>
+        <p class="step-desc">Les habitants reçoivent des alertes personnalisées selon leur quartier. Les gouvernements et les organismes comme les ONG peuvent voir les rapports pour savoir où agir en premier.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact" class="impact-bg" style="padding: 6rem 2.5rem;">
+  <div class="impact-inner">
+    <div class="section-tag">L'Impact</div>
+    <h2>Pourquoi BioMap peut vraiment changer les choses</h2>
+    <p class="lead">BioMap peut aider beaucoup de personnes différentes — les habitants, les familles, les médecins et même le gouvernement.</p>
+    <div class="impact-grid">
+      <div class="impact-card">
+        <div class="impact-icon">🏘️</div>
+        <div class="impact-title">Aider les quartiers défavorisés</div>
+        <p class="impact-desc">Les quartiers moins riches sont souvent les plus pollués, mais aussi les moins informés. Avec BioMap, tout le monde peut savoir ce qui se passe dans son quartier et prendre des décisions pour sa santé.</p>
+      </div>
+      <div class="impact-card">
+        <div class="impact-icon">🏥</div>
+        <div class="impact-title">Prévenir les maladies</div>
+        <p class="impact-desc">Si les gens savent à l'avance que leur quartier est dangereux, ils peuvent aller voir un médecin plus tôt ou éviter certaines activités. Ça peut réduire le nombre de personnes qui tombent malades.</p>
+      </div>
+      <div class="impact-card">
+        <div class="impact-icon">🏛️</div>
+        <div class="impact-title">Aider le gouvernement à agir</div>
+        <p class="impact-desc">Le gouvernement a besoin de preuves pour savoir où mettre son argent. BioMap lui donne des données claires pour décider où nettoyer la pollution en premier.</p>
+      </div>
+      <div class="impact-card">
+        <div class="impact-icon">🌱</div>
+        <div class="impact-title">Mettre de la pression sur les pollueurs</div>
+        <p class="impact-desc">Quand les données sont publiques, les entreprises polluantes sont plus visibles. Les citoyens et les médias peuvent les mettre sous pression pour qu'ils changent leurs pratiques.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="apropos" style="padding: 6rem 2.5rem;">
+  <div class="about-inner">
+    <div class="section-tag">À Propos</div>
+    <h2>Pourquoi j'ai créé BioMap</h2>
+    <blockquote>« Savoir ce qui pollue ton quartier ne devrait pas être un luxe. Tout le monde a le droit de savoir. »</blockquote>
+    <p class="lead">Quand j'ai appris que des millions de personnes vivent près de sources de pollution sans le savoir, j'ai trouvé ça vraiment injuste. Le problème, c'est pas que les données n'existent pas — c'est que personne ne les rend faciles à comprendre pour les gens ordinaires.</p>
+    <p class="lead" style="margin-top:1rem">Je pense que la technologie peut servir à autre chose qu'à faire de l'argent. Elle peut aussi aider les gens à rester en bonne santé. Avec BioMap, j'ai voulu créer quelque chose de concret : un outil simple, gratuit et accessible à tout le monde — peu importe où tu habites ou combien d'argent tu as.</p>
+    <p class="lead" style="margin-top:1rem">Ce projet m'a montré que même les jeunes peuvent avoir de vraies idées pour résoudre des problèmes réels. Tu n'as pas besoin d'être adulte pour vouloir changer les choses.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">BioMap</div>
+  <div class="footer-copy">Projet de français · Jeunes Leaders, Grandes Solutions · 2025</div>
+</footer>
+
+</body>
+</html>
